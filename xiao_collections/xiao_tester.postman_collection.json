@@ -1,0 +1,333 @@
+{
+  "info": {
+    "_postman_id": "c33da563-d9f5-422c-b881-334187b58843",
+    "name": "xiao_tester",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45613065"
+  },
+  "item": [
+    {
+      "name": "IADP合同",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "",
+            "value": "feeckNum=0; user=%E8%B4%BE%E6%99%A8%E7%AD%B1; hash=89b6582c038985bb6fbb6b1f91b47963; time=1755842132986; acw_tc=0a24eeb517561873736708775e419a3618cb96ffc34c09b9415fe745753e29; sidebarStatus=0",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Cookie",
+            "value": "feeckNum=0; user=%E8%B4%BE%E6%99%A8%E7%AD%B1; hash=89b6582c038985bb6fbb6b1f91b47963; time=1755842132986; acw_tc=0a24eeb517561873736708775e419a3618cb96ffc34c09b9415fe745753e29; sidebarStatus=0",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "hash",
+            "value": "89b6582c038985bb6fbb6b1f91b47963",
+            "type": "text"
+          },
+          {
+            "key": "user",
+            "value": "%E8%B4%BE%E6%99%A8%E7%AD%B1",
+            "type": "text"
+          },
+          {
+            "key": "X-Auth-Token",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"schoolId\": \"374\",\r\n    \"userId\": \"195098\",\r\n    \"productName\": \"草莓熊\",\r\n    \"productId\": 1,\r\n    \"changePoint\": \"20\",\r\n    \"exchangeCount\": \"1\",\r\n    \"deviceNo\": \"1\",\r\n    \"userType\": \"1\"\r\n    \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/gw/order/cloud/moralEducationUserIntegral/createExchangeLogV2",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "gw",
+            "order",
+            "cloud",
+            "moralEducationUserIntegral",
+            "createExchangeLogV2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "一小时未跟进掉分配池",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "hash",
+            "value": "0a5efec20527db56e5388378e5fcfef8; time=1763356843519",
+            "type": "text"
+          },
+          {
+            "key": "user",
+            "value": "%E8%B4%BE%E6%99%A8%E7%AD%B1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://portal.fat.yxuetong.com/gw/crm/xxlJob/autoAssignOneHourNotFollowUpInAssignPool",
+          "protocol": "https",
+          "host": [
+            "portal",
+            "fat",
+            "yxuetong",
+            "com"
+          ],
+          "path": [
+            "gw",
+            "crm",
+            "xxlJob",
+            "autoAssignOneHourNotFollowUpInAssignPool"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "crm时间范围",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "hash",
+            "value": "0a5efec20527db56e5388378e5fcfef8",
+            "type": "text"
+          },
+          {
+            "key": "user",
+            "value": "%E8%B4%BE%E6%99%A8%E7%AD%B1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://portal.fat.yxuetong.com/gw/crm/xxlJob/getTimeRange",
+          "protocol": "https",
+          "host": [
+            "portal",
+            "fat",
+            "yxuetong",
+            "com"
+          ],
+          "path": [
+            "gw",
+            "crm",
+            "xxlJob",
+            "getTimeRange"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CRM登录接口",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 获取响应JSON\r",
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "console.log(\"=====xiao======\")\r",
+              "// 断言code等于0\r",
+              "pm.test(\"code should be 0\", function () {\r",
+              "    pm.expect(jsonData.code).to.eql(\"0\");\r",
+              "});\r",
+              "\r",
+              "// 断言data字段存在并且不为空（data就是token）\r",
+              "pm.test(\"token exists\", function () {\r",
+              "    pm.expect(jsonData).to.have.property(\"data\");\r",
+              "    pm.expect(jsonData.data).to.not.be.empty;\r",
+              "});\r",
+              "\r",
+              "// 获取响应JSON\r",
+              "let res = pm.response.json();\r",
+              "\r",
+              "// 提取data中的token\r",
+              "let token = res.data;\r",
+              "\r",
+              "// 保存到Collection变量\r",
+              "pm.collectionVariables.set(\"login_token\", token);\r",
+              "\r",
+              "// 控制台打印，方便调试\r",
+              "console.log(\"login_token:\", token);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "cna=352afa084ac64552962a2b1f1e56694e; _dataflulx_usr_id=04204ef1-9a83-4b1f-bcb8-7219cdee3463; _gc_usr_id_cs0_d0_sec0_part0=31bd3d3a-52b9-446e-a8e9-7a6e9035d223; Hm_lvt_5d9d6a6725ffb1bb596cd1fc7895c0c3=1776841905,1777001477,1779258050; user=%E8%B4%BE%E6%99%A8%E7%AD%B1; hash=aab4f612e5c7b927153a74899190a2af; time=1781752214633; acw_tc=0a1b5a8517820475339021954e6ec8df9ccb989facd456f9469ad0bf519364",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mobile\":\"13462996680\",\"code\":\"111111\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://portal.fat.yxuetong.com/gw/auth-service/api/login/loginByPW",
+          "protocol": "https",
+          "host": [
+            "portal",
+            "fat",
+            "yxuetong",
+            "com"
+          ],
+          "path": [
+            "gw",
+            "auth-service",
+            "api",
+            "login",
+            "loginByPW"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getUserInfo",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 获取响应JSON\r",
+              "let jsonData = pm.response.json();\r",
+              "\r",
+              "console.log(\"=====xiao======\")\r",
+              "// 断言code等于0\r",
+              "pm.test(\"code should be 0\", function () {\r",
+              "    pm.expect(jsonData.code).to.eql(\"0\");\r",
+              "});\r",
+              "\r",
+              "// 断言data字段存在并且不为空（data就是token）\r",
+              "pm.test(\"token exists\", function () {\r",
+              "    pm.expect(jsonData).to.have.property(\"data\");\r",
+              "    pm.expect(jsonData.data).to.not.be.empty;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "{{login_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Cookie",
+            "value": "cna=352afa084ac64552962a2b1f1e56694e; _dataflulx_usr_id=04204ef1-9a83-4b1f-bcb8-7219cdee3463; _gc_usr_id_cs0_d0_sec0_part0=31bd3d3a-52b9-446e-a8e9-7a6e9035d223; Hm_lvt_5d9d6a6725ffb1bb596cd1fc7895c0c3=1776841905,1777001477,1779258050; user=%E8%B4%BE%E6%99%A8%E7%AD%B1; hash=89b6582c038985bb6fbb6b1f91b47963; time=1782051945928; acw_tc=0a24eec717820530229178770e01368bd89596241afd02d296916d3374563d",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://portal.fat.yxuetong.com/gw/auth-service/api/login/getUserInfo",
+          "protocol": "https",
+          "host": [
+            "portal",
+            "fat",
+            "yxuetong",
+            "com"
+          ],
+          "path": [
+            "gw",
+            "auth-service",
+            "api",
+            "login",
+            "getUserInfo"
+          ],
+          "query": [
+            {
+              "key": "x-access-token",
+              "value": "{{login_token}}",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": ""
+    },
+    {
+      "key": "login_token",
+      "value": ""
+    }
+  ]
+}
